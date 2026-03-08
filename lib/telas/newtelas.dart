@@ -118,7 +118,6 @@ class _NewTelasState extends State<NewTelas> {
     final gastosDoMes = listaDeGastos.where((g) => _deveAparecerNoMes(g.data, g.isRecorrente)).toList();
     final ganhosDoMes = listaDeGanhos.where((g) => _deveAparecerNoMes(g.data, g.isRecorrente)).toList();
 
-    // A MÁGICA ACONTECE AQUI: Verificamos se está pago NO MÊS ATUAL
     final contasAPagar = gastosDoMes.where((g) => !g.isPagoNoMes(_mesAtual)).toList();
     final contasPagas = gastosDoMes.where((g) => g.isPagoNoMes(_mesAtual)).toList();
 
@@ -312,11 +311,9 @@ class _NewTelasState extends State<NewTelas> {
     return CheckboxListTile(
       title: Text(gasto.name),
       subtitle: Text("${gasto.tipo} ${gasto.isRecorrente ? (isEng ? '(Recurring)' : '(Recorrente)') : ''} - R\$ ${gasto.valor.toStringAsFixed(2)}\n${isEng ? 'Since' : 'Desde'}: ${gasto.data.day}/${gasto.data.month}/${gasto.data.year}"),
-      // Lê o status baseado no mês atual
       value: gasto.isPagoNoMes(_mesAtual),
       onChanged: (bool? valor) {
         setState(() {
-          // Salva o status de pago SOMENTE para o mês atual
           gasto.alternarPagamentoNoMes(_mesAtual, valor ?? false);
         });
       },
@@ -482,7 +479,6 @@ class _NewTelasState extends State<NewTelas> {
     final gastosMes2 = listaDeGastos.where((g) => _deveAparecerNoMesEspecifico(g.data, g.isRecorrente, _mesComp2)).fold(0.0, (s, g) => s + g.valor);
     final saldoMes2 = ganhosMes2 - gastosMes2;
 
-    // Para o PDF, Contas Acumuladas = Contas que não foram pagas no mês real atual
     final mesRealAtual = DateTime.now();
     final contasAcumuladas = listaDeGastos.where((g) => _deveAparecerNoMesEspecifico(g.data, g.isRecorrente, mesRealAtual) && !g.isPagoNoMes(mesRealAtual)).toList();
     final double totalAcumulado = contasAcumuladas.fold(0.0, (s, g) => s + g.valor);
@@ -534,7 +530,6 @@ class _NewTelasState extends State<NewTelas> {
     final gastosMes2 = listaDeGastos.where((g) => _deveAparecerNoMesEspecifico(g.data, g.isRecorrente, _mesComp2)).fold(0.0, (s, g) => s + g.valor);
     final saldoMes2 = ganhosMes2 - gastosMes2;
 
-    // Contas acumuladas checam com base no mês real em que estamos
     final mesRealAtual = DateTime.now();
     final contasAcumuladas = listaDeGastos.where((g) => _deveAparecerNoMesEspecifico(g.data, g.isRecorrente, mesRealAtual) && !g.isPagoNoMes(mesRealAtual)).toList();
     final double totalAcumulado = contasAcumuladas.fold(0.0, (s, g) => s + g.valor);

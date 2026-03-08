@@ -3,7 +3,7 @@ class GanhosModelo {
   String name; 
   String tipo; 
   double valor; 
-  bool isRecorrente; // Atualizado
+  bool isRecorrente;
   DateTime data; 
 
   GanhosModelo({

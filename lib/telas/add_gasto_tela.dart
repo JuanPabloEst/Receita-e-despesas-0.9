@@ -17,7 +17,7 @@ class _AddGastoTelaState extends State<AddGastoTela> {
   final _tipoController = TextEditingController();
   final _valorController = TextEditingController();
   bool _isRecorrente = false;
-  bool _isPago = false; // Controle do novo botão "Já está pago?"
+  bool _isPago = false; 
   late DateTime _dataSelecionada; 
 
   @override
@@ -29,7 +29,6 @@ class _AddGastoTelaState extends State<AddGastoTela> {
       _valorController.text = widget.despesaExistente!.valor.toStringAsFixed(2);
       _isRecorrente = widget.despesaExistente!.isRecorrente;
       _dataSelecionada = widget.despesaExistente!.data;
-      // Lê se já estava pago no mês que estamos olhando
       _isPago = widget.despesaExistente!.isPagoNoMes(widget.dataInicial);
     } else {
       _dataSelecionada = widget.dataInicial;
@@ -78,12 +77,11 @@ class _AddGastoTelaState extends State<AddGastoTela> {
                   });
                 },
               ),
-              // --- NOVO BOTÃO: JÁ ESTÁ PAGO? ---
               const Divider(),
               SwitchListTile(
                 title: Text(isEng ? "Already paid?" : "Já está pago?"),
                 value: _isPago,
-                activeColor: Colors.green, // Cor verde para indicar pagamento
+                activeColor: Colors.green, 
                 onChanged: (bool valor) {
                   setState(() {
                     _isPago = valor;
@@ -122,11 +120,9 @@ class _AddGastoTelaState extends State<AddGastoTela> {
                     valor: valorDigitado,
                     isRecorrente: _isRecorrente,
                     data: _dataSelecionada, 
-                    // Preserva os meses que já foram pagos anteriormente
                     mesesPagos: widget.despesaExistente?.mesesPagos,
                   );
                   
-                  // Aplica a escolha do switch (pago/não pago) para o mês que o usuário está visualizando
                   novaDespesa.alternarPagamentoNoMes(widget.dataInicial, _isPago);
 
                   Navigator.pop(context, novaDespesa);
